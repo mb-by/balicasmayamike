@@ -115,8 +115,8 @@ h3{font-size:1.05rem;font-weight:600;line-height:1.35}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* Scroll reveal */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
-.reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.js .reveal.in{opacity:1;transform:none}
 
 /* Responsive */
 @media (max-width:860px){
@@ -130,7 +130,7 @@ h3{font-size:1.05rem;font-weight:600;line-height:1.35}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none}
+  .js .reveal{opacity:1;transform:none}
 }
 
 /* ========== DARK MODE ========== */
@@ -413,3 +413,5 @@ h1{font-size:clamp(3rem,7.4vw,5.6rem);line-height:1;margin:26px 0 22px}
   .xp-mark{grid-column:1;grid-row:1;margin-top:4px}
   .xp-card{grid-column:2;grid-row:2;padding:20px}
 }
+
+.car-btns button:disabled{opacity:.3;cursor:default}

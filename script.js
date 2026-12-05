@@ -165,23 +165,27 @@
   });
   });
 
-  run('Infinite swipe carousel', () => {
-  /* ---------- 8. Infinite swipe carousel ----------
-     Cards sit on an endless ring: drag/swipe, flick, use the arrows or the
-     keyboard arrow keys and the feed keeps going in both directions. */
+  run('Swipe carousel', () => {
+  /* ---------- 8. Swipe carousel ----------
+     "All Works" is an endless loop (the feed keeps going in both directions).
+     Every other filter is a normal carousel: it starts at the first card, stops at the last one,
+     and the arrows switch off at each end. Drag/swipe, flick, arrows and keyboard arrows all work. */
   const track = $('#grid'), prevB = $('#prev'), nextB = $('#next'), count = $('#count');
   const src = cards.slice();            // original cards act as templates
   src.forEach(c => c.remove());
   const PAD = 40, GAP = 20;
   let items = [], n = 0, step = 360, L = 360, off = -PAD, vel = 0, snap = null, vw = 800;
+  let finite = false, minOff = -PAD, maxOff = -PAD;      // finite = normal (non-looping) carousel
   let running = false, dragging = false, lastIdx = -1, currentFilter = 'all';
   const mod = (a, b) => ((a % b) + b) % b;
-  const snapNear = o => Math.round((o + PAD) / step) * step - PAD;
+  const clampOff = o => Math.max(minOff, Math.min(maxOff, o));
+  const fin = v => { v = clampOff(v); return v > maxOff - step * 0.25 ? maxOff : v; };      // a last card that is nearly in view snaps fully to the end
+  const snapNear = o => { const v = Math.round((o + PAD) / step) * step - PAD; return finite ? fin(v) : v; };
 
   const draw = () => {
     const cw = step - GAP, mid = vw / 2;
     for (let j = 0; j < items.length; j++) {
-      const x = mod(j * step - off + step, L) - step;   // wraps cards around the ring
+      const x = finite ? j * step - off : mod(j * step - off + step, L) - step;   // loop: cards wrap around the ring
       const d = (x + cw / 2 - mid) / step;              // 0 = card in the centre
       const ad = Math.abs(d), it = items[j];
       const rot = Math.max(-32, Math.min(32, -d * 14)); // side cards turn toward the centre
@@ -190,15 +194,21 @@
       it.style.opacity = Math.max(0, Math.min(1, Math.min(x + cw, vw - x) / (cw * 0.55)));   // soft fade at the edges
       it.style.zIndex = 100 - Math.round(ad * 10);
     }
+    prevB.disabled = finite && off <= minOff + 1;       // arrows switch off at the ends (normal carousel only)
+    nextB.disabled = finite && off >= maxOff - 1;
     if (!n) { count.textContent = '0 / 0'; return; }
-    const idx = mod(Math.round((off + PAD) / step), n);
+    const idx = finite
+      ? (off >= maxOff - 1 ? n - 1 : Math.max(0, Math.min(n - 1, Math.round((off + PAD) / step))))
+      : mod(Math.round((off + PAD) / step), n);
     if (idx !== lastIdx) { lastIdx = idx; count.textContent = (idx + 1) + ' / ' + n; }
   };
 
   const tick = () => {
     if (!dragging) {
-      if (Math.abs(vel) > 0.6) { off += vel; vel *= 0.93; snap = null; }      // momentum after a flick
-      else {
+      if (Math.abs(vel) > 0.6) {                                              // momentum after a flick
+        off += vel; vel *= 0.93; snap = null;
+        if (finite) { if (off < minOff) { off = minOff; vel = 0; } else if (off > maxOff) { off = maxOff; vel = 0; } }   // stop at the ends
+      }      else {
         vel = 0;
         if (snap === null) snap = snapNear(off);
         const d = snap - off;
@@ -215,6 +225,7 @@
     track.replaceChildren(); items = []; vw = track.clientWidth;
     const list = src.filter(c => currentFilter === 'all' || c.dataset.cat === currentFilter);
     n = list.length; vel = 0; snap = null; off = -PAD; lastIdx = -1;
+    finite = currentFilter !== 'all';                     // only "All Works" loops forever
     if (!n) { draw(); return; }
     const add = () => list.forEach(c => {
       const k = c.cloneNode(true); k.classList.remove('hide');
@@ -222,9 +233,13 @@
     });
     add();
     step = items[0].offsetWidth + GAP;
-    const reps = Math.max(1, Math.ceil((track.clientWidth + step) / (n * step)));
-    for (let r = 1; r < reps; r++) add();                 // enough copies to fill the screen
+    if (!finite) {
+      const reps = Math.max(1, Math.ceil((track.clientWidth + step) / (n * step)));
+      for (let r = 1; r < reps; r++) add();               // enough copies to fill the screen
+    }
     L = items.length * step;
+    minOff = -PAD;
+    maxOff = finite ? Math.max(minOff, n * step - GAP - vw + PAD) : minOff;   // last card ends at the right edge
     items.forEach(k => { k.style.height = 'auto'; });
     const H = Math.max(...items.map(k => k.offsetHeight));
     items.forEach(k => { k.style.height = H + 'px'; });   // equal-height cards
@@ -232,7 +247,17 @@
     draw();
   };
 
-  const go = d => { vel = 0; snap = (snap !== null ? snap : snapNear(off)) + d * step; kick(); };
+  const go = d => {
+    vel = 0;
+    if (finite) {                                         // move to the next / previous card, never past the ends
+      const cur = snap !== null ? snap : off, c = (cur + PAD) / step;
+      let idx = d > 0 ? Math.floor(c + 0.001) + 1 : Math.ceil(c - 0.001) - 1;
+      let t = fin(idx * step - PAD);
+      while (Math.abs(t - cur) < 2 && idx > -2 && idx < n + 2) { idx += d; t = fin(idx * step - PAD); }   // skip a step that would not move
+      snap = t;
+    } else snap = (snap !== null ? snap : snapNear(off)) + d * step;
+    kick();
+  };
   prevB.addEventListener('click', () => go(-1));
   nextB.addEventListener('click', () => go(1));
   track.tabIndex = 0;
@@ -252,7 +277,12 @@
     if (!dragging) return;
     const dx = e.clientX - sx;
     moved = Math.max(moved, Math.abs(dx));
-    off = so - dx; vel = off - lastO; lastO = off; lastT = performance.now();
+    let o = so - dx;
+    if (finite) {                                         // a little rubber-band resistance past the ends
+      if (o < minOff) o = minOff + (o - minOff) * 0.35;
+      else if (o > maxOff) o = maxOff + (o - maxOff) * 0.35;
+    }
+    off = o; vel = off - lastO; lastO = off; lastT = performance.now();
     if (moved > 5) track.classList.add('drag');
   });
   const endDrag = () => {

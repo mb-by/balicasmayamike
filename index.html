@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mike M. Balicasmaya | Freelance Electrical Designer</title>
-<meta name="description" content="Electrical Engineering graduate and freelance electrical designer from Guinobatan, Albay. PEC 2017-compliant electrical plans, load schedules, single-line diagrams, DIALux evo lighting design, and hospital electrical/biomedical field experience.">
+<meta name="description" content="Electrical Engineering graduate and freelance electrical designer from Guinobatan, Albay. PEC 2017-compliant electrical design, load schedules, single-line diagrams and DIALux evo lighting design.">
 <!-- Favicon / app icons (files sit in the site root, next to index.html) -->
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
@@ -54,7 +54,7 @@
         <a class="btn btn-line pill arr" href="resume.pdf" download>Download Resume / CV</a>
       </div>
       <ul class="links mono">
-        <!-- Swap these placeholder URLs with your real profiles -->
+        <!-- Profile links: add or edit here -->
         <li><a class="arr" href="https://www.linkedin.com/in/mike-balicasmaya-17b26b387/" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a class="arr" href="mailto:balicasmayamike@gmail.com">Email</a></li>
       </ul>
@@ -67,44 +67,57 @@
           <!-- Upload your picture as assets/profile.jpg -->
           <img class="portrait" src="./assets/profile.jpg" alt="Portrait of Mike M. Balicasmaya">
         </div>
-        <span class="fact f1" style="--d:26"><small>Education</small>Bicol University (2022–2026)</span>
+        <span class="fact f1" style="--d:26"><small>Education</small>Bicol University</span>
         <span class="fact f2" style="--d:-30"><small>Certification</small>Safety Officer 2</span>
         <span class="fact f3" style="--d:34"><small>Tools</small>AutoCAD, DIALux evo</span>
-        <span class="fact f4" style="--d:-22"><small>License</small>REE 2027</span>
+        <span class="fact f4" style="--d:-22"><small>REE Exam</small>April 2027</span>
       </aside>
       <p class="loc mono">Guinobatan, Albay, Philippines</p>
     </div>
   </div>
 </section>
 
-<!-- ========== EXPERIENCE ========== -->
+<!-- ========== EXPERIENCE (layout from the Figma design) ==========
+     TO ADD A ROLE: duplicate one <article class="xp-item"> block and put it where it belongs (newest on top).
+     Remove the <span class="xp-loc"> line if there is no location. -->
 <section id="experience" class="sec">
   <div class="wrap">
-    <h2 class="reveal">Field &amp; Internship Experience</h2>
-    <div class="timeline reveal">
-      <article class="tl-item">
-        <div class="tl-meta mono muted">June 2026 – Present<br>Guinobatan, Albay</div>
-        <div class="card">
-          <h3>Freelance Electrical Designer</h3>
-          <p class="muted">Self-Employed</p>
-          <ul class="list">
+    <div class="xp-head reveal">
+      <p class="xp-eyebrow">Experience</p>
+      <h2>Work Experience</h2>
+    </div>
+
+    <div class="xp reveal">
+      <article class="xp-item">
+        <div class="xp-date now"><span class="xp-when">June 2026 – Present</span></div>
+        <span class="xp-mark now" aria-hidden="true"></span>
+        <div class="xp-card now">
+          <div class="xp-role">
+            <h3>Freelance Electrical Designer</h3>
+            <p>Commercial &amp; residential projects</p>
+          </div>
+          <ul class="xp-list">
             <li>Prepared PEC 2017-compliant plans, single-line diagrams, load schedules, and DIALux lighting designs for commercial and residential projects.</li>
           </ul>
+          <p class="xp-link"><a class="arr" href="#projects">See portfolio</a></p>
         </div>
       </article>
-      <article class="tl-item">
-        <div class="tl-meta mono muted">Feb 2026 – Apr 2026<br>Sagpon, Daraga, Albay</div>
-        <div class="card">
-          <h3>Student Internship Program</h3>
-          <p class="muted">Bicol Regional Hospital and Medical Center</p>
-          <ul class="list">
+
+      <article class="xp-item">
+        <div class="xp-date"><span class="xp-when">Feb 2026 – Apr 2026</span><span class="xp-loc">Sagpon, Daraga, Albay</span></div>
+        <span class="xp-mark" aria-hidden="true"></span>
+        <div class="xp-card">
+          <div class="xp-role">
+            <h3>Student Internship Program (OJT)</h3>
+            <p>Bicol Regional Hospital and Medical Center (BRHMC)</p>
+          </div>
+          <ul class="xp-list">
             <li>Prepared PEC 2017-compliant electrical plans and three-phase distribution system layouts under the Internal Project Management Unit (IPMU) for a new hospital facility.</li>
             <li>Verified and troubleshot medical equipment, from patient monitors to CT scanners, within the Biomedical Department to reduce equipment downtime.</li>
             <li>Diagnosed and resolved electrical faults and performed cable terminations with the Electrical Maintenance team to support continuous, safe power operations across the hospital complex.</li>
           </ul>
         </div>
       </article>
-      <!-- Add future roles by duplicating the <article class="tl-item"> block above -->
     </div>
   </div>
 </section>
@@ -137,7 +150,7 @@
           <h3>Renovation of Commercial Building (As-Built)</h3>
           <p class="mono muted sm" data-loc>Bagumbayan Grande, Goa, Camarines Sur</p>
           <p class="mono sm" data-role>Electrical Designer</p>
-          <p class="muted" data-scope>Engineered complete as-built electrical layouts, lighting and power branch circuiting, and PEC-compliant load schedule calculations to verify existing system capacity and ensure safe commercial operation.</p>
+          <p class="muted" data-scope>Prepared complete as-built electrical layouts, lighting and power branch circuiting, and PEC-compliant load schedule calculations to verify existing system capacity and ensure safe commercial operation.</p>
           <button class="btn btn-line sm-btn inspect">Inspect Drawing / Details</button>
         </div>
       </article>
@@ -222,34 +235,34 @@
       <article class="skill beam s3" style="--i:0">
         <div class="logo" data-abbr="Ac"><img src="./assets/logos/autocad.svg" alt="AutoCAD logo"></div>
         <div class="s-head"><h3>AutoCAD</h3><span class="mono">8/10</span></div>
-        <p class="muted sm">Electrical layouts &amp; single-line diagrams</p>
+        <p class="muted sm">Electrical drafting &amp; layouts</p>
         <div class="gauge" data-level="8" aria-label="8 out of 10"></div>
       </article>
       <article class="skill beam s3" style="--i:1">
         <div class="logo" data-abbr="Dx"><img src="./assets/logos/dialux.svg" alt="DIALux evo logo"></div>
         <div class="s-head"><h3>DIALux evo</h3><span class="mono">8/10</span></div>
-        <p class="muted sm">Lighting simulation &amp; design</p>
+        <p class="muted sm">Lighting simulation &amp; photometrics</p>
         <div class="gauge" data-level="8" aria-label="8 out of 10"></div>
       </article>
       <article class="skill beam s3" style="--i:2">
         <div class="logo" data-abbr="Xl"><img src="./assets/logos/excel.svg" alt="Microsoft Excel logo"></div>
         <div class="s-head"><h3>Microsoft Excel</h3><span class="mono">8/10</span></div>
-        <p class="muted sm">Load schedules, load calculations &amp; MS Office</p>
+        <p class="muted sm">Schedule of loads, load calculations &amp; data tables</p>
         <div class="gauge" data-level="8" aria-label="8 out of 10"></div>
       </article>
       <article class="skill beam s2" style="--i:3">
         <div class="logo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
         </div>
-        <div class="s-head"><h3>Electrical Design</h3><span class="mono tag">Core Competency</span></div>
-        <p class="muted sm">Load schedules &amp; load computation, circuit breaker sizing, PEC 2017 compliance</p>
+        <div class="s-head"><h3>Electrical Design </h3><span class="mono tag">Core Competency</span></div>
+        <p class="muted sm">PEC compliant load scheduling, single-line diagrams, circuit &amp; breaker sizing</p>
       </article>
       <article class="skill beam s2" style="--i:4">
         <div class="logo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
         </div>
-        <div class="s-head"><h3>Field Skills &amp; Programming</h3><span class="mono tag">Core Competency</span></div>
-        <p class="muted sm">Single-phase and three-phase systems, cable terminations, electrical fault diagnostics, equipment troubleshooting, Python, Arduino IDE</p>
+        <div class="s-head"><h3>Field Diagnostics &amp; Maintenance</h3><span class="mono tag">Core Competency</span></div>
+        <p class="muted sm">Single-phase system, Three-phase systems, terminations, &amp; facility equipment troubleshooting</p>
       </article>
     </div>
   </div>
@@ -275,19 +288,19 @@
     </div>
 
     <div class="cred-track reveal" id="cred-track" tabindex="0" aria-label="Certifications">
-      <article class="cred" tabindex="0" role="button" aria-label="View certificate: Electrical Installation and Maintenance NC II" data-img="./assets/certs/tesda-ncII.png" data-title="Electrical Installation and Maintenance NC II" data-sub="TESDA · 2026">
+      <article class="cred" tabindex="0" role="button" aria-label="View certificate: Electrical Installation and Maintenance NC II" data-img="./assets/certs/tesda-ncII.png" data-title="Electrical Installation and Maintenance NC II" data-sub="Technical Education and Skills Development Authority · 2026">
         <div class="cred-preview"><img src="./assets/certs/tesda-ncII.png" alt="Electrical Installation and Maintenance NC II" loading="lazy"></div>
         <div class="cred-meta"><span class="cred-cat">Technical Qualification</span><span class="cred-year">2026</span></div>
         <h3>Electrical Installation and Maintenance NC II</h3>
-        <p class="cred-org">TESDA</p>
+        <p class="cred-org">Technical Education and Skills Development Authority</p>
         <div class="cred-action"><span>View certificate</span><i class="ico" aria-hidden="true"></i></div>
       </article>
 
-      <article class="cred" tabindex="0" role="button" aria-label="View certificate: Basic Occupational Safety and Health (BOSH) Safety Officer II" data-img="./assets/certs/bosh.png" data-title="Basic Occupational Safety and Health (BOSH) Safety Officer II" data-sub="Beacon OSH · 2025">
+      <article class="cred" tabindex="0" role="button" aria-label="View certificate: Basic Occupational Safety and Health, Safety Officer II" data-img="./assets/certs/bosh.png" data-title="Basic Occupational Safety and Health (BOSH), Safety Officer II" data-sub="Beacon OSH Training Co. · 2025">
         <div class="cred-preview"><img src="./assets/certs/bosh.png" alt="BOSH Safety Officer II certificate" loading="lazy"></div>
         <div class="cred-meta"><span class="cred-cat">Safety &amp; Health</span><span class="cred-year">2025</span></div>
-        <h3>Basic Occupational Safety and Health (BOSH) Safety Officer II</h3>
-        <p class="cred-org">Beacon OSH</p>
+        <h3>Basic Occupational Safety and Health (BOSH), Safety Officer II</h3>
+        <p class="cred-org">Beacon OSH Training Co.</p>
         <div class="cred-action"><span>View certificate</span><i class="ico" aria-hidden="true"></i></div>
       </article>
 
@@ -327,7 +340,7 @@
       <p class="mono sm hire-or">Prefer to reach out directly? Tap to copy:</p>
       <div class="contacts">
         <button class="card copy" data-copy="balicasmayamike@gmail.com"><span class="mono muted sm">Email</span><span class="mono">balicasmayamike@gmail.com</span></button>
-        <button class="card copy" data-copy="+639150078307"><span class="mono muted sm">Phone</span><span class="mono">+63 915 007 8307</span></button>
+        <button class="card copy" data-copy="+63 915 007 8307"><span class="mono muted sm">Phone</span><span class="mono">+63 915 007 8307</span></button>
       </div>
     </div>
   </div>
